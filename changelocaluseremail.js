@@ -23,11 +23,21 @@ async function changeLocalUserEmail(oldEmail, newEmail) {
   const uid = userRecord.uid;
   const tempPassword = generateTempPassword();
 
-  await auth.updateUser(uid, {
-    email: newEmail,
-    password: tempPassword,
-    emailVerified: true,
-  });
+  try {
+    await auth.updateUser(uid, {
+      email: newEmail,
+      password: tempPassword,
+      emailVerified: true,
+    });
+  } catch (err) {
+    if (err.code === "auth/email-already-exists") {
+      console.log(
+        `[${new Date().toISOString()}] Cannot update ${uid}: ${newEmail} is already in use by another account`,
+      );
+      return;
+    }
+    throw err;
+  }
   console.log(
     `[${new Date().toISOString()}] Updated Auth email for ${uid}: ${oldEmail} -> ${newEmail}, Temporary Password: ${tempPassword}`,
   );
