@@ -31,9 +31,9 @@ async function populateProductKeys(count = 10) {
       UsedBy: "",
       UserType: "Patient"
     });
-    console.log(`....added productkey ${i + 1}`);
+    console.log(`[${new Date().toISOString()}] ....added productkey ${i + 1}`);
   }
-  console.log("Done populating ProductKeys!");
+  console.log(`[${new Date().toISOString()}] Done populating ProductKeys!`);
 }
 
 
