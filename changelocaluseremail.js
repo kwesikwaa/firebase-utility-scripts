@@ -24,7 +24,7 @@ async function changeLocalUserEmail(oldEmail, newEmail) {
   const tempPassword = generateTempPassword();
 
   await auth.updateUser(uid, { email: newEmail, password: tempPassword, emailVerified: true });
-  console.log(`[${new Date().toISOString()}] Updated Auth email for ${uid}: ${oldEmail} -> ${newEmail}, Temporary Paassword: ${tempPassword}`);
+  console.log(`[${new Date().toISOString()}] Updated Auth email for ${uid}: ${oldEmail} -> ${newEmail}, Temporary Password: ${tempPassword}`);
 
   const userDoc = db.collection("User").doc(uid);
   const snapshot = await userDoc.get();
