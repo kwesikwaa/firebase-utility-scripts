@@ -38,4 +38,5 @@ async function deleteUserByUid(uid) {
   }
 }
 
+//enter a valid uid as string parameter
 deleteUserByUid("").catch(console.error);
