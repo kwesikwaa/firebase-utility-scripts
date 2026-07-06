@@ -56,5 +56,5 @@ async function changeLocalUserEmail(oldEmail, newEmail) {
     `[${new Date().toISOString()}] Updated User/${uid} Email field: ${oldEmail} -> ${newEmail}`,
   );
 }
-
+//update with the rigtht details
 changeLocalUserEmail("old@email.com", "new@email.com").catch(console.error);
